@@ -1,0 +1,93 @@
+<div class="evp-card">
+  <div class="block type-check">
+    <div class="label">Your typed answer</div>
+    {{type:Word}}
+  </div>
+
+  <div class="word">{{Word}}</div>
+
+  {{#IPA}}
+  <div class="label">Phonetic (IPA)</div>
+  <div class="ipa">{{IPA}}</div>
+  {{/IPA}}
+
+  <div class="audio-row">
+    {{#Audio}}<span class="audio">{{Audio}}</span>{{/Audio}}
+    {{^Audio}}<span class="audio">{{tts en_GB:Word}}</span>{{/Audio}}
+  </div>
+
+  <div class="meta-row">
+    {{#PartOfSpeech}}<span class="chip">{{PartOfSpeech}}</span>{{/PartOfSpeech}}
+    {{#CEFR}}<span class="chip">{{CEFR}}</span>{{/CEFR}}
+  </div>
+
+  {{#MeaningEnglish}}
+  <div class="block">
+    <div class="label">Meaning</div>
+    <div class="value">{{MeaningEnglish}}</div>
+  </div>
+  {{/MeaningEnglish}}
+
+  {{#NativeMeaning}}
+  <div class="block">
+    <div class="label">Native Meaning</div>
+    <div class="value">{{NativeMeaning}}</div>
+  </div>
+  {{/NativeMeaning}}
+
+  {{#ExampleSentence}}
+  <div class="block">
+    <div class="label">Example Sentence</div>
+    <div class="value example">{{ExampleSentence}}</div>
+  </div>
+  {{/ExampleSentence}}
+
+  {{#ExampleTranslation}}
+  <div class="block">
+    <div class="label">Example Translation</div>
+    <div class="value muted">{{ExampleTranslation}}</div>
+  </div>
+  {{/ExampleTranslation}}
+
+  {{#Collocations}}
+  <div class="block">
+    <div class="label">Collocations</div>
+    <div class="value">{{Collocations}}</div>
+  </div>
+  {{/Collocations}}
+
+  {{#Synonyms}}
+  <div class="block">
+    <div class="label">Synonyms</div>
+    <div class="value">{{Synonyms}}</div>
+  </div>
+  {{/Synonyms}}
+
+  {{#Antonyms}}
+  <div class="block">
+    <div class="label">Antonyms</div>
+    <div class="value">{{Antonyms}}</div>
+  </div>
+  {{/Antonyms}}
+
+  {{#WordFamily}}
+  <div class="block">
+    <div class="label">Word Family</div>
+    <div class="value">{{WordFamily}}</div>
+  </div>
+  {{/WordFamily}}
+
+  {{#MemoryTip}}
+  <div class="block">
+    <div class="label">Memory Tip</div>
+    <div class="value">{{MemoryTip}}</div>
+  </div>
+  {{/MemoryTip}}
+
+  {{#ImageHint}}
+  <div class="block">
+    <div class="label">Image Hint</div>
+    <div class="value image-hint">{{ImageHint}}</div>
+  </div>
+  {{/ImageHint}}
+</div>

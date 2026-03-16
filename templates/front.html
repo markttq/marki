@@ -1,0 +1,71 @@
+{{#Word}}{{#MeaningEnglish}}
+<div class="evp-card">
+  {{#PartOfSpeech}}<div class="chip">{{PartOfSpeech}}</div>{{/PartOfSpeech}}
+
+  <div class="label">Meaning</div>
+  <div class="meaning">{{MeaningEnglish}}</div>
+
+  {{#ExampleSentence}}
+  <div class="label">Context</div>
+  <div class="example" id="masked-example">{{text:ExampleSentence}}</div>
+  {{/ExampleSentence}}
+
+{{#ImageHint}}
+  <div class="front-image">{{ImageHint}}</div>
+  {{/ImageHint}}
+
+
+  <div class="prompt">Recall the target word and type it.</div>
+  <div class="hint-row">Spelling hint: <span id="word-hint"></span></div>
+
+  <div class="type-label">Type the target word:</div>
+  {{type:Word}}
+
+  <div class="hidden-word" id="target-word">{{text:Word}}</div>
+</div>
+
+<script>
+(function () {
+  var wordEl = document.getElementById("target-word");
+  var maskEl = document.getElementById("masked-example");
+  var hintEl = document.getElementById("word-hint");
+  if (!wordEl) return;
+
+  var word = (wordEl.textContent || "").trim();
+  if (!word) return;
+
+  if (hintEl) {
+    var hint = "";
+    var letterIndex = 0;
+    for (var i = 0; i < word.length; i++) {
+      var ch = word.charAt(i);
+      if (/[A-Za-z]/.test(ch)) {
+        hint += (letterIndex % 2 === 0) ? ch : "_";
+        letterIndex++;
+      } else {
+        hint += ch;
+        if (ch === " " || ch === "-") {
+          letterIndex = 0;
+        }
+      }
+    }
+    hintEl.textContent = hint.toLowerCase();
+  }
+
+  if (!maskEl) return;
+  var sentence = maskEl.textContent || "";
+  var escaped = word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  var spaced = escaped.replace(/\s+/g, "\\s+");
+
+  var exact = new RegExp("\\b" + spaced + "\\b", "gi");
+  var masked = sentence.replace(exact, "_____");
+
+  if (masked === sentence && /^[A-Za-z]+$/.test(word)) {
+    var inflected = new RegExp("\\b" + escaped + "(s|es|ed|ing)?\\b", "gi");
+    masked = sentence.replace(inflected, "_____");
+  }
+
+  maskEl.textContent = masked;
+})();
+</script>
+{{/MeaningEnglish}}{{/Word}}

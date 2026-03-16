@@ -1,0 +1,228 @@
+.card {
+  font-family: "Avenir Next", "SF Pro Text", "Helvetica Neue", sans-serif;
+  font-size: 20px;
+  line-height: 1.55;
+  text-align: left;
+  color: #10243e;
+  background: radial-gradient(1200px 500px at 100% -20%, #dbeafe 0%, #eff6ff 42%, #f8fafc 100%);
+  margin: 0;
+  padding: 14px;
+  word-wrap: break-word;
+}
+
+.evp-card {
+  max-width: 760px;
+  margin: 0 auto;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid #dbe6f4;
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: 0 10px 24px rgba(15, 42, 74, 0.08);
+}
+
+.word {
+  font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", serif;
+  font-size: 44px;
+  line-height: 1.1;
+  font-weight: 700;
+  color: #0f2a4a;
+  margin-bottom: 6px;
+}
+
+.ipa {
+  font-size: 23px;
+  color: #3a587a;
+  margin-bottom: 8px;
+}
+
+.audio-row {
+  margin-bottom: 10px;
+}
+
+.meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.chip {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid #cbd9ea;
+  background: #f7fbff;
+  color: #23415f;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.block {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #e4edf8;
+}
+
+.label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #5b7593;
+  margin-bottom: 4px;
+}
+
+.meaning,
+.value {
+  font-size: 20px;
+  color: #152e4d;
+  white-space: pre-wrap;
+}
+
+.example {
+  font-style: italic;
+}
+
+.muted {
+  color: #4b6787;
+}
+
+.image-hint img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+  margin-top: 6px;
+}
+
+.prompt {
+  margin-top: 10px;
+  font-size: 17px;
+  color: #365778;
+}
+
+.hint-row {
+  margin-top: 8px;
+  margin-bottom: 6px;
+  font-size: 17px;
+  color: #2d5277;
+  letter-spacing: 0.03em;
+}
+
+#word-hint {
+  font-family: "SF Mono", "Menlo", "Monaco", monospace;
+  font-weight: 700;
+  font-size: 22px;
+}
+
+.type-label {
+  margin-top: 8px;
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #5b7593;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+input#typeans {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border: 1px solid #cbd9ea;
+  border-radius: 10px;
+  font-size: 22px !important;
+  font-family: "Avenir Next", "SF Pro Text", "Helvetica Neue", sans-serif;
+  color: #10243e;
+  background: #ffffff;
+}
+
+code#typeans {
+  display: block;
+  padding: 10px 12px;
+  border: 1px solid #dbe6f4;
+  border-radius: 10px;
+  background: #f6faff;
+  white-space: pre-wrap;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.typeGood { color: #1b8f3b; }
+.typeBad { color: #d64545; }
+.typeMissed { color: #b26a00; }
+
+.hidden-word {
+  display: none;
+}
+
+.nightMode .card {
+  color: #e6eefb;
+  background: radial-gradient(1200px 600px at 100% -30%, #1e3a5f 0%, #0f1d31 45%, #0b1422 100%);
+}
+
+.nightMode .evp-card {
+  background: rgba(10, 17, 28, 0.92);
+  border-color: #2d3f59;
+  box-shadow: none;
+}
+
+.nightMode .word { color: #f4f8ff; }
+.nightMode .ipa { color: #a9c0de; }
+.nightMode .label { color: #8fa8c7; }
+.nightMode .meaning,
+.nightMode .value { color: #edf3ff; }
+.nightMode .muted { color: #b8cae2; }
+.nightMode .chip {
+  color: #d9e8fb;
+  background: #162a43;
+  border-color: #2d4563;
+}
+.nightMode .block { border-top-color: #24364f; }
+.nightMode .prompt { color: #a9c2df; }
+.nightMode .hint-row { color: #a9c2df; }
+.nightMode #word-hint { color: #edf3ff; }
+
+.nightMode input#typeans {
+  background: #101a28;
+  color: #edf3ff;
+  border-color: #2d4563;
+}
+
+.nightMode code#typeans {
+  background: #16293f;
+  color: #edf3ff;
+  border-color: #2d4563;
+}
+
+@media (max-width: 520px) {
+  .card { font-size: 18px; padding: 10px; }
+  .evp-card { padding: 13px; border-radius: 12px; }
+  .word { font-size: 36px; }
+  .ipa { font-size: 20px; }
+  .meaning, .value { font-size: 18px; }
+  #word-hint { font-size: 20px; }
+  input#typeans { font-size: 20px !important; }
+}
+
+.front-image {
+  margin-top: 10px;
+  margin-bottom: 8px;
+  padding: 8px;
+  border: 1px solid #dbe6f4;
+  border-radius: 12px;
+  background: #f8fbff;
+  text-align: center;
+}
+
+.front-image img {
+  max-width: 100%;
+  max-height: 240px;
+  width: auto;
+  height: auto;
+  border-radius: 10px;
+}
+
+.nightMode .front-image {
+  background: #16293f;
+  border-color: #2d4563;
+}
